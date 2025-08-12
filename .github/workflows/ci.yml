@@ -19,7 +19,7 @@ jobs:
         with:
           rust-version: nightly
           components: rustfmt, clippy
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo fmt --check
       - run: cargo clippy
   tests:
@@ -30,7 +30,7 @@ jobs:
         uses: hecrj/setup-rust-action@v2
         with:
           rust-version: nightly
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo test --verbose
       - run: cargo doc --verbose
   miri:
@@ -42,6 +42,6 @@ jobs:
         with:
           rust-version: nightly
           components: miri
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo miri setup
       - run: cargo miri test
